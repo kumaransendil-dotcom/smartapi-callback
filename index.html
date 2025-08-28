@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartAPI Redirect Callback</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; line-height: 1.5; }
+    .card { max-width: 720px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,.04); }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    .pill { display: inline-block; background: #eef2ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin-right: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; font-family: inherit; }
+    button { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; }
+    .muted { color: #6b7280; font-size: 14px; }
+    .ok { color: #16a34a; }
+    .warn { color: #b45309; }
+    .footer { margin-top: 18px; font-size: 12px; color: #6b7280; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="pill">Angel One SmartAPI</div>
+    <h1>Redirect received ✅</h1>
+    <p class="muted">This page is used only to satisfy the HTTPS Redirect URL requirement and to help you see any OAuth query parameters that might be sent back.</p>
+
+    <div class="row">
+      <label style="width:120px">code</label>
+      <input id="code" readonly placeholder="(none)" />
+      <button onclick="copyField('code')">Copy</button>
+    </div>
+
+    <div class="row">
+      <label style="width:120px">state</label>
+      <input id="state" readonly placeholder="(none)" />
+      <button onclick="copyField('state')">Copy</button>
+    </div>
+
+    <p id="status" class="ok"></p>
+    <p class="footer">
+      Tip: To test this page, try appending a query string like
+      <code>?code=abc123&amp;state=myState</code> to the URL.
+    </p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code') || "";
+    const state = params.get('state') || "";
+    document.getElementById('code').value = code;
+    document.getElementById('state').value = state;
+    document.getElementById('status').textContent = (code || state)
+      ? "Parameters captured from URL above."
+      : "No parameters found. That's fine for password+TOTP login.";
+
+    function copyField(id) {
+      const el = document.getElementById(id);
+      el.select(); el.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(el.value || "");
+    }
+  </script>
+</body>
+</html>
